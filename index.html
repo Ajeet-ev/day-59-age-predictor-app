@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Predictor App</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="age-container">
+
+        <div class="age-content">
+    
+            <h1>Age Predictor</h1>
+    
+            <input
+                type="text"
+                id="name-input"
+                placeholder="Enter your name">
+    
+            <button id="predict-btn">
+                Predict Age
+            </button>
+    
+            <div class="result">
+    
+                <p>Name:
+                    <span id="person-name"></span>
+                </p>
+    
+                <p>Predicted Age:
+                    <span id="person-age"></span>
+                </p>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+
+     <script>
+
+        const inputName = document.querySelector("#name-input");
+        const btn = document.querySelector("#predict-btn");
+        const personName = document.querySelector("#person-name");
+        const personAge = document.querySelector("#person-age");
+
+        btn.addEventListener("click",()=>{
+            getAge()
+        })
+
+        async function getAge(){
+            const name = inputName.value.trim();
+
+            const url = `https://api.agify.io/?name=${name}`
+
+            
+            try{
+
+                if(name === ""){
+                    alert("pls Enter your name...")
+                }
+                const response = await fetch(url);
+                const data = await response.json();
+                console.log(data)
+                personName.textContent = data.name;
+                personAge.textContent = data.age;
+
+            }
+            catch(error){
+                console.log(error)
+                alert("something went worng ...")
+                personName.textContent="";
+                personAge.textContent="";
+            }
+        }
+     </script>
+</body>
+</html>
